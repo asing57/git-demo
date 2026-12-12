@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPO Signal Desk</title>
+<meta name="claude:search" content="IPO Signal Desk is a research dashboard for Indian IPOs that lists open, upcoming and recently listed issues with price bands, unofficial grey market premium, subscription by category, fundamentals and evidence-linked research notes. Users keep a watchlist, preview a daily WhatsApp briefing, configure a transparent review framework and monitor data health. Clean white and green analytical design, like a financial terminal or market data desk, filled with clearly labelled sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f1ea);--mute:light-dark(#56615b,#97aa9f);
+--line:light-dark(#e2e7e4,#1b3226);--mist:light-dark(#eafaf2,#0d2117);--card:light-dark(#ffffff,#0a1a12);
+--green:#00a862;--gdeep:light-dark(#007a47,#3ed596);--onG:#ffffff;
+--blue:light-dark(#2457c5,#7aa5ff);--violet:light-dark(#7a3fc0,#c5a2f2);--amber:light-dark(#9a5b00,#f0b45a);--red:light-dark(#b8321f,#ff8a76);--grey:light-dark(#8b958f,#5f7268);
+--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--h:"Space Grotesk","Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:var(--gdeep)}
+h1,h2,h3{font-family:var(--h);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.01em}
+h2{font-size:clamp(20px,2.2vw,26px)}
+h3{font-size:17px;font-weight:600}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+.mute{color:var(--mute)}.small{font-size:13.5px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--h);font-weight:600;font-size:19px;flex:none}
+.brand svg{flex:none}
+nav.scroll{display:flex;gap:4px;flex:1;scrollbar-width:none}
+nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:500;white-space:nowrap;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--mist)}
+nav a[aria-current=page]{color:var(--ink);background:var(--mist)}
+.role{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mute);flex:none}
+select,input[type=text],input[type=tel],input[type=time],input[type=number],input[type=search]{font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.role select{min-height:38px;font-size:14px}
+.sample{background:var(--mist);font-size:13.5px;color:var(--mute)}
+.sample .wrap{padding-block:7px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+/* bands & layout */
+.band{padding-block:clamp(24px,4vw,52px)}
+.hero{background:var(--green);color:var(--onG)}
+.hero h1{color:var(--onG);max-width:22ch}
+.hero .lede{max-width:62ch;font-size:17px;opacity:.95;margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid rgba(255,255,255,.35)}
+.figs div{padding:14px 16px 0 0}
+.figs b{display:block;font-family:var(--h);font-size:clamp(30px,4vw,46px);font-weight:500;line-height:1}
+.figs span{font-size:14px;opacity:.92}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media(max-width:900px){.g2,.g32{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card)}
+.card>h3,.card>header{margin-bottom:12px}
+.card header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sec{margin-top:36px}
+.sec>header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+/* controls */
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--gdeep)}
+.btn.pri{background:var(--gdeep);border-color:var(--gdeep);color:#fff}
+:root[data-theme=dark] .btn.pri{color:#07130d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#07130d}}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:38px;padding:0 12px;border-radius:7px;font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--mist);color:var(--ink)}
+label.chk{display:flex;gap:10px;align-items:flex-start;min-height:32px;padding:4px 0}
+label.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--gdeep);flex:none}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field>span{font-size:14px;font-weight:500}
+/* chips & values */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.chip.open{background:var(--green);border-color:var(--green);color:#fff}
+.chip.up{color:var(--blue);border-color:currentColor}
+.chip.closed{color:var(--amber);border-color:currentColor}
+.chip.listed{color:var(--mute)}
+.chip.unoff{color:var(--violet);border-color:currentColor}
+.out{font-weight:700}
+.out.Review{color:var(--gdeep)}.out.Watch{color:var(--blue)}.out.Further{color:var(--amber)}.out.None{color:var(--mute)}
+button.v{white-space:nowrap;border:0;background:none;padding:0 2px;margin:0 -2px;font:inherit;color:inherit;border-radius:4px;text-align:inherit;display:inline-flex;align-items:baseline;gap:6px;text-decoration:underline dotted var(--grey);text-underline-offset:4px}
+button.v:hover{background:var(--mist)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;align-self:center}
+.d-verified{background:var(--green)}
+.d-estimated{border:2px solid var(--blue)}
+.d-unofficial{background:var(--violet);border-radius:2px;transform:rotate(45deg);width:8px;height:8px}
+.d-stale{background:var(--amber)}
+.d-conflict{width:0;height:0;border-radius:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--red)}
+.d-unavailable{border:2px solid var(--grey)}
+.na{color:var(--mute);font-style:italic}
+.src{font-size:13px;color:var(--mute)}
+/* tables */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--mist)}
+.co a{font-weight:600;color:var(--ink);text-decoration:none}.co a:hover{text-decoration:underline}
+.star{border:0;background:none;width:40px;height:40px;border-radius:8px;color:var(--grey);font-size:20px;line-height:1}
+.star[aria-pressed=true]{color:var(--gdeep)}
+/* bars */
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--green);min-width:2px}
+.bar i.alt{background:var(--blue)}
+.bar .track{background:var(--mist);border-radius:3px}
+.bar b{text-align:right;font-weight:600}
+/* timeline steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:22px}
+.steps div{border-top:4px solid rgba(255,255,255,.35);padding-top:8px;font-size:14px}
+.steps div.done{border-color:rgba(255,255,255,.7)}
+.steps div.now{border-color:#fff;border-top-width:6px;font-weight:600}
+.steps b{display:block;font-weight:600}
+@media(max-width:560px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}}
+dl.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0}
+dl.kv dt,dl.kv dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+dl.kv dt{color:var(--mute);font-size:14.5px}
+dl.kv dd{text-align:right;font-weight:600}
+.big{font-family:var(--h);font-size:clamp(34px,4vw,48px);line-height:1;font-weight:500}
+.warn{border-left:4px solid var(--violet);background:var(--mist);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:12px 0}
+.warn.am{border-color:var(--amber)}.warn.rd{border-color:var(--red)}.warn.gr{border-color:var(--grey)}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.ev{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:4px}
+.ev button{border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:12.5px;padding:1px 6px;min-height:24px;color:var(--gdeep);font-weight:600}
+.ev-item.hl{background:var(--mist);outline:2px solid var(--green)}
+.sumgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+@media(max-width:700px){.sumgrid{grid-template-columns:minmax(0,1fr)}}
+.sumgrid h4{margin:14px 0 2px;font-size:15px}
+/* drawer */
+#drawer{position:fixed;inset:0;z-index:50;display:none}
+#drawer.on{display:block}
+#drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);border-left:1px solid var(--line);padding:22px;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.x{float:right;border:0;background:var(--mist);width:40px;height:40px;border-radius:8px;font-size:20px}
+/* phone preview */
+.phone{max-width:380px;margin:0 auto;border:10px solid #1b1f1d;border-radius:34px;background:#e9e2d8;overflow:hidden}
+:root[data-theme=dark] .phone{background:#0e1512}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .phone{background:#0e1512}}
+.phone .bar0{background:#0d4f3c;color:#fff;padding:12px 14px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+.phone .bar0 i{width:30px;height:30px;border-radius:50%;background:var(--green);display:inline-grid;place-items:center;font-style:normal;font-size:12px}
+.msgs{padding:14px 10px;max-height:560px;overflow:auto}
+.bub{background:#fff;color:#111;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.1);overflow-wrap:anywhere}
+:root[data-theme=dark] .bub{background:#1f2c26;color:#e8efe9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bub{background:#1f2c26;color:#e8efe9}}
+.bub .ts{display:block;text-align:right;font-size:12px;color:#667;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;max-width:90vw;display:none}
+.toast.on{display:block}
+.matrix td,.matrix th{text-align:center;padding:8px 6px}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-block:24px;font-size:13.5px;color:var(--mute)}
+.doc h2{margin:34px 0 10px}.doc h3{margin:18px 0 6px}.doc p,.doc li{max-width:75ch}
+.doc ul{padding-left:20px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.wt{width:5.5em}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:no-preference){button.v,nav a,.btn{transition:background .15s,border-color .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#dashboard" aria-label="IPO Signal Desk home">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#00a862"/><path d="M6 19l5-6 4 3 7-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    IPO Signal Desk
+  </a>
+  <nav class="scroll" aria-label="Main">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#watchlist">Watchlist</a>
+    <a href="#briefing">Briefing</a>
+    <a href="#track-record">GMP record</a>
+    <a href="#framework">Framework</a>
+    <a href="#data-health">Data health</a>
+    <a href="#blueprint">Blueprint</a>
+  </nav>
+  <label class="role">Viewing as
+    <select id="role" aria-label="Role">
+      <option value="viewer">Investor</option>
+      <option value="analyst">Analyst</option>
+      <option value="admin">Product owner</option>
+    </select>
+  </label>
+</div></header>
+<div class="sample"><div class="wrap">
+  <span><b>Sample data.</b> Fictional companies, snapshot 12 Dec 2026, 10:00 IST. Not investment advice.</span>
+  <span>Click any underlined value for its source.</span>
+  <span><i class="dot d-verified"></i> verified &nbsp;<i class="dot d-estimated"></i> estimated &nbsp;<i class="dot d-unofficial"></i> unofficial &nbsp;<i class="dot d-stale"></i> stale &nbsp;<i class="dot d-conflict"></i> conflict &nbsp;<i class="dot d-unavailable"></i> unavailable</span>
+</div></div>
+<main id="view"><div class="wrap band"><h1>Loading IPO Signal Desk…</h1></div></main>
+<footer><div class="wrap">
+  IPO Signal Desk is a research tool. It does not give buy, sell or hold recommendations or personalised advice. Grey market premium (GMP) is unofficial, unregulated and often wrong. Read the offer document and consult a SEBI-registered adviser before investing. Prototype with sample data.
+</div></footer>
+<div id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="scrim" data-close></div><div class="pane" id="dpane"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
